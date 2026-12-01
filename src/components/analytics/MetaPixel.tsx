@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { TAGMANGO_URL } from "@/lib/content";
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
 
@@ -54,8 +53,7 @@ export function MetaPixel() {
     loadPixel(PIXEL_ID);
     window.fbq?.("track", "PageView");
 
-    // With TagMango, sign-up happens off this site, so the click through is what we can report.
-    if (!TAGMANGO_URL) return;
+    // Sign-up happens on Google Forms, so the click through is what we can report.
     const onClick = (event: MouseEvent) => {
       if (event.target instanceof Element && event.target.closest("a[data-reserve]")) {
         window.fbq?.("track", "InitiateCheckout");

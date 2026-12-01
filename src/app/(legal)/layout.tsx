@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/shared/Brand";
 import { Frame } from "@/components/shared/Frame";
 import { brand } from "@/lib/content";
-import { business, legalLinks } from "@/lib/members-content";
+import { business, legalLinks } from "@/lib/legal";
 
 export default function LegalLayout({ children }: { children: ReactNode }) {
   return (

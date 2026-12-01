@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { LegalSection, LegalTitle } from "@/components/members/Legal";
-import { business } from "@/lib/members-content";
+import { LegalSection, LegalTitle } from "@/components/shared/Legal";
+import { business } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Contact · The Power Shift" };
 

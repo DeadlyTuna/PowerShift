@@ -13,7 +13,9 @@ import {
 
 const SECOND = 1000;
 const MINUTE = 60000;
-const LOOP_SECONDS = 24 * 60 * 60;
+const WEEK_SECONDS = 7 * 24 * 60 * 60;
+// A Sunday at 10:30 am India time (05:00 UTC), in seconds since 1970. India has no daylight saving.
+const FIRST_SUNDAY_RESET = Date.UTC(1970, 0, 4, 5, 0) / 1000;
 
 function subscribeToMinutes(onChange: () => void) {
   const start = getEventStart();
@@ -89,17 +91,19 @@ function PillUnits({ units }: { units: readonly { label: string; value: string }
   );
 }
 
-/** Runs until a date is set. Every visitor sees the same clock, and it restarts at 00:00 UTC. */
+/** Runs until a date is set: a countdown to the next Sunday 10:30 am IST, then it starts over. */
 function LoopingPill() {
   const second = useSyncExternalStore(subscribeToSeconds, currentSecond, () => null);
-  const left = second === null ? null : (LOOP_SECONDS - (second % LOOP_SECONDS)) % LOOP_SECONDS;
+  const left =
+    second === null ? null : WEEK_SECONDS - ((second - FIRST_SUNDAY_RESET) % WEEK_SECONDS);
   const show = (value: number) => (left === null ? "--" : pad(value));
 
   return (
     <PillShell label={`${countdown.label} ${countdown.dateUnset}`}>
       <PillUnits
         units={[
-          { label: countdown.units.hours, value: show(Math.floor((left ?? 0) / 3600)) },
+          { label: countdown.units.days, value: show(Math.floor((left ?? 0) / 86400)) },
+          { label: countdown.units.hours, value: show(Math.floor(((left ?? 0) % 86400) / 3600)) },
           { label: countdown.units.minutes, value: show(Math.floor(((left ?? 0) % 3600) / 60)) },
           { label: countdown.units.seconds, value: show((left ?? 0) % 60) },
         ]}

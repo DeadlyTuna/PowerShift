@@ -11,19 +11,13 @@ export const brand = {
 /**
  * The live session's start time, as an ISO 8601 string with an offset, for
  * example "2026-12-05T19:00:00+05:30". While this is null the page says
- * "Date announced soon" and the floating pill runs a repeating 24-hour timer.
- * Setting a date replaces that timer with a real countdown.
+ * "Date announced soon" and the floating pill counts down to each Sunday 10:30 am IST.
+ * Setting a date replaces the weekly Sunday 10:30 am countdown with one to that date.
  */
 export const MASTERCLASS_STARTS_AT: string | null = null;
 
-/**
- * The masterclass's TagMango page, for example "https://yourname.tagmango.app/...". While this
- * is null, the Reserve buttons scroll to the on-page form. Setting it makes every Reserve button
- * open TagMango, and the form card becomes one button to it.
- */
-export const TAGMANGO_URL: string | null = "https://learn.itzmanisha.com/l/1210ca195a";
-
-export const reserveHref: string = TAGMANGO_URL ?? "#reserve";
+/** The sign-up Google Form. Every Reserve button opens it, and Google stores the answers. */
+export const reserveHref = "https://docs.google.com/forms/d/e/1FAIpQLSdy-fq-E_UGEmIOoTy5_EMc84WHVnWy0xtGHxwK8oMVASlsqQ/viewform";
 
 export const navLinks = [
   { href: "#discover", label: "What you’ll discover" },
@@ -441,20 +435,6 @@ export const masterclass = {
     cta: "Reserve my free seat!",
     note: "Joining instructions will be shared after registration.",
   },
-} as const;
-
-/** Form wording. This is the only copy not in the Figma source, because the source had no form. */
-export const registration = {
-  nameLabel: "Your name",
-  emailLabel: "Your email",
-  pending: "Reserving your seat…",
-  successTitle: "Your seat is reserved.",
-  successCopy: "Joining instructions will be shared after registration.",
-  errorInvalidName: "Please enter your name.",
-  errorInvalidEmail: "Please enter a valid email address.",
-  errorUnavailable:
-    "We couldn’t reserve your seat just now. Please try again in a few minutes.",
-  previewBadge: "Preview: not saved",
 } as const;
 
 export const faq = {

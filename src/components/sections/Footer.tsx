@@ -4,7 +4,7 @@ import { Brand } from "@/components/shared/Brand";
 import { Frame } from "@/components/shared/Frame";
 import { Stock } from "@/components/shared/Stock";
 import { brand } from "@/lib/content";
-import { legalLinks } from "@/lib/members-content";
+import { legalLinks } from "@/lib/legal";
 
 export function Footer() {
   return (

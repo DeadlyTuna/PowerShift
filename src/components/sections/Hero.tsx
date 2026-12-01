@@ -40,7 +40,7 @@ function HeroPicture() {
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt is in the spread */}
       <img
         {...full}
-        className="block w-full object-cover object-[50%_10%] max-sm:h-[clamp(132px,27vh,320px)] max-sm:supports-[height:1svh]:h-[clamp(132px,27svh,320px)] sm:max-lg:h-[clamp(148px,42vh,460px)] sm:max-lg:object-[50%_0%] sm:max-lg:supports-[height:1svh]:h-[clamp(148px,42svh,460px)] lg:absolute lg:inset-0 lg:h-full lg:object-center"
+        className="block w-full -scale-x-100 object-cover object-[50%_10%] max-sm:h-[clamp(132px,27vh,320px)] max-sm:supports-[height:1svh]:h-[clamp(132px,27svh,320px)] sm:max-lg:h-[clamp(148px,42vh,460px)] sm:max-lg:object-[50%_0%] sm:max-lg:supports-[height:1svh]:h-[clamp(148px,42svh,460px)] lg:absolute lg:inset-0 lg:h-full lg:object-center"
       />
     </picture>
   );
