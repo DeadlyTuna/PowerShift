@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { LegalSection, LegalTitle } from "@/components/members/Legal";
+import { TAGMANGO_URL } from "@/lib/content";
 import { business } from "@/lib/members-content";
 
 export const metadata: Metadata = { title: "Privacy · The Power Shift" };
@@ -21,6 +22,18 @@ export default function PrivacyPage() {
         <p>
           Accounts and data are stored with Supabase. Payments are handled by Razorpay, which receives what it needs to take the payment.
           Videos play from YouTube or Vimeo. The site is hosted on Vercel. We don&apos;t sell your details.
+        </p>
+      </LegalSection>
+      {TAGMANGO_URL ? (
+        <LegalSection title="Masterclass sign-up">
+          <p>The Reserve buttons take you to TagMango, which collects your sign-up details under its own privacy policy.</p>
+        </LegalSection>
+      ) : null}
+      <LegalSection title="Advertising measurement">
+        <p>
+          Our home page uses the Meta Pixel, which sets cookies and tells Meta that you visited and whether you reserved a seat, so we can
+          measure our ads. We don&apos;t send Meta your name or email through it. You can block it with your browser&apos;s tracking
+          protection and still register.
         </p>
       </LegalSection>
       <LegalSection title="Your choices">

@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
+import { reserveHref } from "@/lib/content";
 import { Arrow } from "./Arrow";
 
 type ReserveLinkProps = {
@@ -32,7 +33,7 @@ export function ReserveLink({
         className,
       )}
     >
-      <a href="#reserve" data-inline-cta={inline ? "" : undefined}>
+      <a href={reserveHref} data-reserve="" data-inline-cta={inline ? "" : undefined}>
         <span>{label}</span>
         <Arrow />
       </a>

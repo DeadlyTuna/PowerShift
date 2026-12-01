@@ -2,7 +2,7 @@
 
 import { Timer } from "lucide-react";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { countdown, hero } from "@/lib/content";
+import { countdown, hero, reserveHref } from "@/lib/content";
 import {
   eventDateTime,
   formatEventDate,
@@ -64,7 +64,7 @@ function pad(value: number) {
 
 function PillShell({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <a href="#reserve" className="event-pill" aria-label={label}>
+    <a href={reserveHref} data-reserve="" className="event-pill" aria-label={label}>
       <span className="event-pill-icon">
         <Timer aria-hidden="true" className="size-7" strokeWidth={1.7} />
       </span>

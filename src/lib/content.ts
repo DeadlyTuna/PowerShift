@@ -16,6 +16,15 @@ export const brand = {
  */
 export const MASTERCLASS_STARTS_AT: string | null = null;
 
+/**
+ * The masterclass's TagMango page, for example "https://yourname.tagmango.app/...". While this
+ * is null, the Reserve buttons scroll to the on-page form. Setting it makes every Reserve button
+ * open TagMango, and the form card becomes one button to it.
+ */
+export const TAGMANGO_URL: string | null = null;
+
+export const reserveHref: string = TAGMANGO_URL ?? "#reserve";
+
 export const navLinks = [
   { href: "#discover", label: "What you’ll discover" },
   { href: "#about", label: "Meet Manisha" },

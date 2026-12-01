@@ -1,3 +1,4 @@
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { About } from "@/components/sections/About";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -36,6 +37,7 @@ export default function Home() {
       <Footer />
       <FloatingCountdown />
       <StickyReserve />
+      <MetaPixel />
     </>
   );
 }

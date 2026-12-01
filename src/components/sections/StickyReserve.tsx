@@ -5,7 +5,7 @@ import { EventStatus } from "@/components/countdown/EventStatus";
 import { Arrow } from "@/components/shared/Arrow";
 import { Button } from "@/components/ui/button";
 import { useInlineCtaVisible } from "@/hooks/use-inline-cta";
-import { hero } from "@/lib/content";
+import { hero, reserveHref } from "@/lib/content";
 
 function subscribeToReserved(onChange: () => void) {
   const onReserved = () => {
@@ -52,7 +52,7 @@ export function StickyReserve() {
         size="lg"
         className="min-h-[58px] w-full justify-between gap-3 px-4 py-2 text-left whitespace-normal"
       >
-        <a href="#reserve">
+        <a href={reserveHref} data-reserve="">
           <span className="min-w-0">
             <span className="block text-[17px] font-semibold">{hero.cta}</span>
             <EventStatus variant="dock" />

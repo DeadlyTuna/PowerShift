@@ -27,6 +27,11 @@ export function RegistrationSuccess({ email, preview }: RegistrationSuccessProps
     window.dispatchEvent(new Event("ps:reserved"));
   }, []);
 
+  // The Meta Pixel conversion. No name or email is sent with it.
+  useEffect(() => {
+    if (!preview) window.fbq?.("track", "Lead");
+  }, [preview]);
+
   return (
     <div>
       <m.span
