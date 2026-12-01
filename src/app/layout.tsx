@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Newsreader, Noto_Serif_Display } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/shared/MotionProvider";
+import { SecretCode } from "@/components/shared/SecretCode";
 import { brand, hero } from "@/lib/content";
 import "./globals.css";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           Skip to content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <SecretCode />
       </body>
     </html>
   );

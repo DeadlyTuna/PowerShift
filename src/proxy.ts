@@ -30,8 +30,11 @@ export async function proxy(request: NextRequest) {
   const signedIn = Boolean(data?.claims?.sub);
   const path = request.nextUrl.pathname;
 
+  // Temporary: see requireAdmin. Only `next dev` skips the sign-in redirect for /admin.
+  const openAdmin = process.env.NODE_ENV === "development" && (path === "/admin" || path.startsWith("/admin/"));
+
   let destination: URL | null = null;
-  if (!signedIn && MEMBER_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
+  if (!openAdmin && !signedIn && MEMBER_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
     destination = new URL("/sign-in", request.url);
     destination.searchParams.set("next", path + request.nextUrl.search);
   } else if (signedIn && GUEST_PATHS.includes(path)) {

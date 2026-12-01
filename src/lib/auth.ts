@@ -47,8 +47,20 @@ export async function requireMember(next = "/dashboard") {
   return member;
 }
 
+const DEV_VISITOR: Member = {
+  id: "00000000-0000-0000-0000-000000000000",
+  email: "",
+  name: "Local preview",
+  avatarUrl: null,
+  isAdmin: true,
+  isBanned: false,
+};
+
 /** Admin pages answer 404 to everyone else, so they don't reveal that they exist. */
 export async function requireAdmin() {
+  // Temporary: on `next dev` only, admin pages open without signing in. A built or deployed site is unaffected.
+  // The database still refuses admin data to anyone who isn't signed in as an admin.
+  if (process.env.NODE_ENV === "development") return (await getCurrentMember()) ?? DEV_VISITOR;
   const member = await requireMember("/admin");
   if (!member.isAdmin) notFound();
   return member;
