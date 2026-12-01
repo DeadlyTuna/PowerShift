@@ -1,4 +1,5 @@
 import { EventStatus } from "@/components/countdown/EventStatus";
+import { SessionDate } from "@/components/countdown/SessionDate";
 import { ReplyCard } from "@/components/registration/ReplyCard";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Frame, Grid } from "@/components/shared/Frame";
@@ -6,20 +7,13 @@ import { Ledger } from "@/components/shared/Ledger";
 import { Reveal } from "@/components/shared/Reveal";
 import { Stock } from "@/components/shared/Stock";
 import { masterclass } from "@/lib/content";
-import { eventDateTime, ledgerDateValue } from "@/lib/event";
 
 const DATE_ROW = 1;
 
 function detailRows() {
-  const dateTime = eventDateTime();
-  return masterclass.details.map((row, index) => {
-    if (index !== DATE_ROW) return row;
-    const value = ledgerDateValue();
-    return {
-      label: row.label,
-      value: dateTime ? <time dateTime={dateTime}>{value}</time> : value,
-    };
-  });
+  return masterclass.details.map((row, index) =>
+    index === DATE_ROW ? { label: row.label, value: <SessionDate /> } : row,
+  );
 }
 
 export function Masterclass() {

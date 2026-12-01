@@ -18,7 +18,7 @@ Open http://localhost:3000. For a production check, run `npm run build`, then `n
 | Sign-up page | `reserveHref` in `src/lib/content.ts` (the Google Form link) | Already set. |
 | Meta Pixel | `NEXT_PUBLIC_META_PIXEL_ID` environment variable | No visits or Reserve clicks are reported to Meta. |
 | Site address | `NEXT_PUBLIC_SITE_URL` environment variable | Link previews on WhatsApp and elsewhere point at localhost and show no image. |
-| Date and time | `MASTERCLASS_STARTS_AT` in `src/lib/content.ts`, for example `"2026-12-05T19:00:00+05:30"` | The page says "Date announced soon", and the desktop pill counts down to each Sunday 10:30 am IST. |
+| Date and time | `MASTERCLASS_STARTS_AT` in `src/lib/content.ts`, for example `"2026-12-05T19:00:00+05:30"` | The page shows the coming Sunday at 10:30 am IST, and the desktop pill counts down to it. |
 
 The site has no database. Google Forms collects and stores the sign-ups.
 

@@ -1,11 +1,11 @@
 import { getImageProps } from "next/image";
+import { SessionDate } from "@/components/countdown/SessionDate";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Frame, Grid } from "@/components/shared/Frame";
 import { ReserveLink } from "@/components/shared/ReserveLink";
 import { Stock } from "@/components/shared/Stock";
 import { Separator } from "@/components/ui/separator";
 import { hero } from "@/lib/content";
-import { eventDateTime, formatEventDate, heroDateLine } from "@/lib/event";
 
 const HERO_CROP = { src: "/manisha-hero-crop.webp", width: 870, height: 580 };
 
@@ -43,20 +43,6 @@ function HeroPicture() {
         className="block w-full -scale-x-100 object-cover object-[50%_10%] max-sm:h-[clamp(132px,27vh,320px)] max-sm:supports-[height:1svh]:h-[clamp(132px,27svh,320px)] sm:max-lg:h-[clamp(148px,42vh,460px)] sm:max-lg:object-[50%_0%] sm:max-lg:supports-[height:1svh]:h-[clamp(148px,42svh,460px)] lg:absolute lg:inset-0 lg:h-full lg:object-center"
       />
     </picture>
-  );
-}
-
-function HeroDate() {
-  const line = heroDateLine();
-  const date = formatEventDate();
-  const dateTime = eventDateTime();
-
-  if (!date || !dateTime) return line;
-  return (
-    <>
-      <time dateTime={dateTime}>{date}</time>
-      {line.slice(date.length)}
-    </>
   );
 }
 
@@ -108,7 +94,7 @@ export function Hero() {
             <div className="hero-fade-late mt-3">
               <p className="t-note font-semibold">{hero.format}</p>
               <p className="t-note text-fg-soft">
-                <HeroDate />
+                <SessionDate withPrice />
               </p>
             </div>
             <div className="hero-fade-late mt-4">

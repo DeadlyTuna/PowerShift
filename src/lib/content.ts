@@ -11,7 +11,7 @@ export const brand = {
 /**
  * The live session's start time, as an ISO 8601 string with an offset, for
  * example "2026-12-05T19:00:00+05:30". While this is null the page says
- * "Date announced soon" and the floating pill counts down to each Sunday 10:30 am IST.
+ * the coming Sunday's date and the floating pill counts down to each Sunday 10:30 am IST.
  * Setting a date replaces the weekly Sunday 10:30 am countdown with one to that date.
  */
 export const MASTERCLASS_STARTS_AT: string | null = null;
@@ -34,7 +34,7 @@ export const hero = {
   lead: "Discover three powerful shifts to break free from overthinking, self-doubt and career stagnation—without sacrificing your peace, relationships or joy. The longer you wait for perfect clarity, the more opportunities can pass unnoticed.",
   cta: "Reserve my free seat!",
   format: "Live on Zoom",
-  formatDetail: "Date announced soon · Free to attend",
+  formatDetail: "Every Sunday, 10:30 am IST · Free to attend",
   hostMonogram: "MA",
   hostPrefix: "With",
   hostName: "Manisha Agrawal",
@@ -425,7 +425,7 @@ export const masterclass = {
   lead: "Bring a notebook, an open mind and a willingness to explore your next level.",
   details: [
     { label: "Format", value: "Live on Zoom" },
-    { label: "Date & time", value: "Announced soon · IST" },
+    { label: "Date & time", value: "Every Sunday, 10:30 am IST" },
     { label: "Investment", value: "Free" },
   ],
   card: {
@@ -504,6 +504,6 @@ export const finalCta = {
 
 export const countdown = {
   label: "GOING LIVE SOON!",
-  dateUnset: "Date announced soon",
+  dateUnset: "Every Sunday, 10:30 am IST",
   units: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" },
 } as const;

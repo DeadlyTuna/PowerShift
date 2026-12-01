@@ -2,20 +2,18 @@
 
 import { Timer } from "lucide-react";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { countdown, hero, reserveHref } from "@/lib/content";
+import { countdown, reserveHref } from "@/lib/content";
+import { SessionDate } from "./SessionDate";
 import {
   eventDateTime,
   formatEventDate,
   getEventStart,
-  heroDateLine,
+  nextSunday,
   remainingParts,
 } from "@/lib/event";
 
 const SECOND = 1000;
 const MINUTE = 60000;
-const WEEK_SECONDS = 7 * 24 * 60 * 60;
-// A Sunday at 10:30 am India time (05:00 UTC), in seconds since 1970. India has no daylight saving.
-const FIRST_SUNDAY_RESET = Date.UTC(1970, 0, 4, 5, 0) / 1000;
 
 function subscribeToMinutes(onChange: () => void) {
   const start = getEventStart();
@@ -94,8 +92,7 @@ function PillUnits({ units }: { units: readonly { label: string; value: string }
 /** Runs until a date is set: a countdown to the next Sunday 10:30 am IST, then it starts over. */
 function LoopingPill() {
   const second = useSyncExternalStore(subscribeToSeconds, currentSecond, () => null);
-  const left =
-    second === null ? null : WEEK_SECONDS - ((second - FIRST_SUNDAY_RESET) % WEEK_SECONDS);
+  const left = second === null ? null : nextSunday(second * SECOND) / SECOND - second;
   const show = (value: number) => (left === null ? "--" : pad(value));
 
   return (
@@ -145,10 +142,16 @@ export function EventStatus({ variant }: { variant: "masthead" | "ledger" | "doc
     : null;
 
   if (variant === "dock") {
-    const text = digits ?? (date ? heroDateLine() : hero.formatDetail);
+    if (!digits) {
+      return (
+        <span className="t-note block tabular-nums">
+          <SessionDate withPrice />
+        </span>
+      );
+    }
     return (
-      <Status digits={Boolean(digits)} label={text} className="t-note block tabular-nums">
-        {date && !digits ? <DateText>{text}</DateText> : text}
+      <Status digits label={digits} className="t-note block tabular-nums">
+        {digits}
       </Status>
     );
   }
