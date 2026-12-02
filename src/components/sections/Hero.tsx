@@ -6,6 +6,7 @@ import { ReserveLink } from "@/components/shared/ReserveLink";
 import { Stock } from "@/components/shared/Stock";
 import { Separator } from "@/components/ui/separator";
 import { hero } from "@/lib/content";
+import { HeroItem, HeroPhoto, HeroQuote } from "./HeroMotion";
 
 const HERO_CROP = { src: "/manisha-hero-crop.webp", width: 870, height: 580 };
 
@@ -40,7 +41,7 @@ function HeroPicture() {
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt is in the spread */}
       <img
         {...full}
-        className="block w-full -scale-x-100 object-cover object-[50%_10%] max-sm:h-[clamp(132px,27vh,320px)] max-sm:supports-[height:1svh]:h-[clamp(132px,27svh,320px)] sm:max-lg:h-[clamp(148px,42vh,460px)] sm:max-lg:object-[50%_0%] sm:max-lg:supports-[height:1svh]:h-[clamp(148px,42svh,460px)] lg:absolute lg:inset-0 lg:h-full lg:object-center"
+        className="absolute inset-0 block h-full w-full -scale-x-100 object-cover object-[50%_10%] lg:object-[50%_20%]"
       />
     </picture>
   );
@@ -65,56 +66,69 @@ function Byline() {
   );
 }
 
+/**
+ * The first screen. On desktop the words and the photo sit side by side and fill the window below the
+ * masthead; on phones and tablets the photo comes first and the words follow.
+ */
 export function Hero() {
   return (
-    <Stock stock="paper" className="pb-[var(--section)] lg:pt-[clamp(20px,2.4vw,48px)]">
+    <Stock stock="paper" className="pb-[var(--section)] lg:pb-0">
+      <noscript>
+        <style>{"[data-hero-motion]{opacity:1!important;transform:none!important}"}</style>
+      </noscript>
       <Frame>
-        <Grid className="gap-0 lg:gap-x-[var(--gap)]">
-          <Eyebrow
-            dash
-            className="hero-dash max-lg:mt-4 lg:col-span-12 max-lg:[&>.eyebrow-dash]:hidden"
-          >
-            {hero.eyebrow}
-          </Eyebrow>
+        <Grid className="gap-0 lg:h-[calc(100svh-65px)] lg:min-h-[560px] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-[var(--gap)]">
+          <figure className="relative h-[clamp(220px,42svh,520px)] bg-[#F1DBC2] max-lg:mx-[calc(var(--gx)*-1)] sm:h-[clamp(280px,48svh,620px)] lg:col-[6/-1] lg:row-start-1 lg:mr-[calc(var(--edge)*-1)] lg:h-full">
+            <HeroPhoto>
+              <HeroPicture />
+            </HeroPhoto>
+            <HeroQuote className="absolute bottom-8 left-6 z-[1] hidden w-[clamp(250px,22vw,360px)] lg:block">
+              <blockquote className="quote-card">
+                <span aria-hidden="true" className="quote-card-mark">
+                  “
+                </span>
+                <p>{hero.quote}</p>
+              </blockquote>
+            </HeroQuote>
+          </figure>
 
-          <h1 className="t-h1 mt-3.5 lg:col-span-12 lg:mt-4">
-            <span className="hero-fade block">{hero.title}</span>{" "}
-            <em className="hero-fade-late block">{hero.titleAccent}</em>
-          </h1>
+          <div className="flex min-h-0 flex-col pt-4 lg:col-[1/span_5] lg:row-start-1 lg:justify-center lg:py-[clamp(12px,2svh,32px)]">
+            <HeroItem step={0}>
+              <Eyebrow dash className="max-lg:[&>.eyebrow-dash]:hidden">
+                {hero.eyebrow}
+              </Eyebrow>
+            </HeroItem>
 
-          <div className="mt-4 flex flex-col lg:col-[1/span_4] lg:row-start-3 lg:mt-7">
-            <p className="t-body max-lg:order-last max-lg:mt-8">{hero.lead}</p>
-            <ReserveLink
-              label={hero.cta}
-              size="lg"
-              inline
-              full
-              className="lg:mt-5 lg:w-auto lg:self-start"
-            />
-            <div className="hero-fade-late mt-3">
-              <p className="t-note font-semibold">{hero.format}</p>
-              <p className="t-note text-fg-soft">
-                <SessionDate withPrice />
+            <h1 className="t-h1 mt-3 lg:mt-[clamp(8px,1.6svh,16px)] lg:text-[length:clamp(2rem,min(3.9vw,6.2svh),4.75rem)]">
+              <HeroItem step={1}>{hero.title}</HeroItem>{" "}
+              <HeroItem step={2}>
+                <em>{hero.titleAccent}</em>
+              </HeroItem>
+            </h1>
+
+            <HeroItem step={3} className="max-lg:order-last max-lg:mt-8">
+              <p className="t-body lg:mt-[clamp(8px,1.8svh,24px)] lg:text-[length:clamp(1rem,2.1svh,1.3125rem)] lg:leading-[1.45]">
+                {hero.lead}
               </p>
-            </div>
-            <div className="hero-fade-late mt-4">
+            </HeroItem>
+
+            <HeroItem step={4} className="mt-5 lg:mt-[clamp(12px,2.2svh,24px)]">
+              <ReserveLink label={hero.cta} size="lg" inline full className="lg:w-auto" />
+              <div className="mt-3">
+                <p className="t-note font-semibold">{hero.format}</p>
+                <p className="t-note text-fg-soft">
+                  <SessionDate withPrice />
+                </p>
+              </div>
+            </HeroItem>
+
+            <HeroItem step={5} className="mt-4 lg:[@media(max-height:760px)]:hidden">
               <Separator />
               <div className="mt-4">
                 <Byline />
               </div>
-            </div>
+            </HeroItem>
           </div>
-
-          <figure className="hero-wipe relative bg-[#F1DBC2] max-lg:order-first max-lg:mx-[calc(var(--gx)*-1)] lg:col-[5/span_8] lg:row-start-3 lg:mt-7 lg:mr-[calc(var(--edge)*-1)] lg:before:block lg:before:pb-[75%]">
-            <HeroPicture />
-          </figure>
-
-          <blockquote className="quote-card hero-block mt-8 lg:relative lg:z-[1] lg:col-[5/span_8] lg:row-start-3 lg:mt-0 lg:mb-10 lg:ml-8 lg:w-[clamp(280px,25vw,380px)] lg:self-end lg:justify-self-start">
-            <span aria-hidden="true" className="quote-card-mark">
-              “
-            </span>
-            <p>{hero.quote}</p>
-          </blockquote>
         </Grid>
       </Frame>
     </Stock>

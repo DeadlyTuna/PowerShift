@@ -54,9 +54,16 @@ export function Testimonials() {
           {/* Columns give the wall its uneven rhythm, as notes vary a lot in length. */}
           <ul className="mt-16 columns-1 gap-x-[var(--gap)] md:columns-2 lg:mt-24 xl:columns-3">
             {testimonials.notes.map((note, index) => (
-              <li key={`${note.name}-${index}`} className="mb-[var(--gap)] break-inside-avoid">
+              <Reveal
+                as="li"
+                key={`${note.name}-${index}`}
+                y={36}
+                duration={800}
+                delay={(index % 3) * 120}
+                className="mb-[var(--gap)] break-inside-avoid"
+              >
                 <NoteCard note={note} />
-              </li>
+              </Reveal>
             ))}
           </ul>
 
