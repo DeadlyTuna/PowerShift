@@ -25,7 +25,7 @@ export function StickyReserve() {
         size="lg"
         className="min-h-[58px] w-full justify-between gap-3 px-4 py-2 text-left whitespace-normal"
       >
-        <a href={reserveHref} data-reserve="">
+        <a href={reserveHref} target="_blank" rel="noopener" data-reserve="">
           <span className="min-w-0">
             <span className="block text-[17px] font-semibold">{hero.cta}</span>
             <EventStatus variant="dock" />

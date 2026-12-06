@@ -16,7 +16,10 @@ export const brand = {
  */
 export const MASTERCLASS_STARTS_AT: string | null = null;
 
-/** The sign-up Google Form. Every Reserve button opens it, and Google stores the answers. */
+/**
+ * The sign-up Google Form. Every Reserve button opens it in a new tab, so the page stays open long
+ * enough to send the Meta Pixel click event. Google stores the answers.
+ */
 export const reserveHref = "https://docs.google.com/forms/d/e/1FAIpQLSdy-fq-E_UGEmIOoTy5_EMc84WHVnWy0xtGHxwK8oMVASlsqQ/viewform";
 
 export const navLinks = [
