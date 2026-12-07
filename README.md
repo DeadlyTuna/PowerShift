@@ -17,7 +17,7 @@ Open http://localhost:3000. For a production check, run `npm run build`, then `n
 |---|---|---|
 | Sign-up page | `reserveHref` in `src/lib/content.ts` (the Google Form link) | Already set. |
 | Visitor analytics on `/admin` | `SUPABASE_URL` and `SUPABASE_SECRET_KEY`, after running `supabase/analytics.sql` once in Supabase's SQL Editor | Visits aren't recorded, and `/admin` explains what's missing. |
-| Admin lock screen | `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`. Open `/admin`, or the lock icon in the footer. | `/admin` says sign-in isn't set up. |
+| Admin sign-in | Run `supabase/admin.sql` in Supabase's SQL Editor, then add a user with the insert shown at its end. Open `/admin`, or the Admin button in the footer. | The Admin box says sign-in isn't available. |
 | Meta Pixel | `NEXT_PUBLIC_META_PIXEL_ID` environment variable | No visits or Reserve clicks are reported to Meta. |
 | Site address | `NEXT_PUBLIC_SITE_URL` environment variable | Link previews on WhatsApp and elsewhere point at localhost and show no image. |
 | Date and time | `MASTERCLASS_STARTS_AT` in `src/lib/content.ts`, for example `"2026-12-05T19:00:00+05:30"` | The page shows the coming Sunday at 10:30 am IST, and the desktop pill counts down to it. |

@@ -82,3 +82,26 @@ export async function analyticsSummary(days: number): Promise<SummaryResult> {
   // PostgREST answers 404 (PGRST202) when the function doesn't exist yet.
   return { ok: false, reason: response.status === 404 ? "not-set-up" : "rejected", detail };
 }
+
+/** True or false from supabase/admin.sql's admin_login, or null when Supabase can't answer. */
+export async function checkAdminLogin(username: string, password: string): Promise<boolean | null> {
+  const config = supabaseConfig();
+  if (!config) return null;
+  try {
+    const response = await fetch(`${config.url}/rest/v1/rpc/admin_login`, {
+      method: "POST",
+      headers: headers(config.key),
+      body: JSON.stringify({ p_username: username, p_password: password }),
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      console.warn("[admin] Sign-in check failed:", response.status, (await response.text()).slice(0, 200));
+      return null;
+    }
+    return (await response.json()) === true;
+  } catch (error) {
+    console.warn("[admin] Sign-in check failed:", error instanceof Error ? error.message : error);
+    return null;
+  }
+}
