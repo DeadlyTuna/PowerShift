@@ -32,7 +32,8 @@ export async function insertEvents(rows: EventRow[]) {
     method: "POST",
     headers: { ...headers(config.key), Prefer: "return=minimal" },
     body: JSON.stringify(rows),
-    signal: AbortSignal.timeout(5000),
+    // A free Supabase project can take several seconds to answer its first request after a quiet spell.
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`Supabase insert failed: ${response.status} ${(await response.text()).slice(0, 200)}`);
 }
