@@ -1,3 +1,4 @@
+import { Lock } from "lucide-react";
 import Link from "next/link";
 
 import { Brand } from "@/components/shared/Brand";
@@ -19,6 +20,9 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/admin" prefetch={false} aria-label="Admin" title="Admin" className="inline-flex items-center opacity-60 hover:opacity-100">
+              <Lock aria-hidden="true" className="size-3.5" />
+            </Link>
           </nav>
         </div>
       </Frame>

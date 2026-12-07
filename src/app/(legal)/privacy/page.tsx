@@ -15,6 +15,13 @@ export default function PrivacyPage() {
           run the masterclass and send you joining instructions. We don&apos;t sell your details.
         </p>
       </LegalSection>
+      <LegalSection title="Site analytics">
+        <p>
+          To improve the site, we count anonymous visits: how far people scroll, which sections they view and for how long, and when
+          they click to register. Each visit gets a random number that is forgotten when you close the tab. We don&apos;t use cookies
+          for this, and we don&apos;t record your name, email or anything you type.
+        </p>
+      </LegalSection>
       <LegalSection title="Advertising measurement">
         <p>
           Our home page uses the Meta Pixel, which sets cookies and tells Meta that you visited and whether you clicked to reserve a

@@ -1,4 +1,5 @@
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { Tracker } from "@/components/analytics/Tracker";
 import { About } from "@/components/sections/About";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -21,23 +22,48 @@ export default function Home() {
     <>
       <Masthead />
       <main id="top">
-        <Hero />
-        <Recognition />
-        <HiddenCost />
-        <Possibility />
-        <Pillars />
-        <Outcomes />
-        <About />
-        <Testimonials />
-        <Fit />
-        <Masterclass />
-        <Faq />
-        <FinalCta />
+        <div data-section="hero">
+          <Hero />
+        </div>
+        <div data-section="recognition">
+          <Recognition />
+        </div>
+        <div data-section="cost">
+          <HiddenCost />
+        </div>
+        <div data-section="possibility">
+          <Possibility />
+        </div>
+        <div data-section="pillars">
+          <Pillars />
+        </div>
+        <div data-section="outcomes">
+          <Outcomes />
+        </div>
+        <div data-section="about">
+          <About />
+        </div>
+        <div data-section="testimonials">
+          <Testimonials />
+        </div>
+        <div data-section="fit">
+          <Fit />
+        </div>
+        <div data-section="masterclass">
+          <Masterclass />
+        </div>
+        <div data-section="faq">
+          <Faq />
+        </div>
+        <div data-section="final">
+          <FinalCta />
+        </div>
       </main>
       <Footer />
       <FloatingCountdown />
       <StickyReserve />
       <MetaPixel />
+      <Tracker path="/" />
     </>
   );
 }
