@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+const FORM_DELAY_MS = 100;
 
 type Fbq = {
   (...args: unknown[]): void;
@@ -53,11 +54,16 @@ export function MetaPixel() {
     loadPixel(PIXEL_ID);
     window.fbq?.("track", "PageView");
 
-    // Sign-up happens on Google Forms, so the click through is what we can report.
+    // Sign-up happens on Google Forms, so the click through is what we can report. The form opens
+    // in the same tab, but 100 ms late: leaving at once would cancel the event before it is sent.
     const onClick = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest("a[data-reserve]")) {
-        window.fbq?.("track", "InitiateCheckout");
-      }
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-reserve]") : null;
+      if (!link) return;
+      window.fbq?.("track", "InitiateCheckout");
+      // Ctrl, Cmd, Shift or middle clicks keep their usual new-tab or new-window behaviour.
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.setTimeout(() => window.location.assign(link.href), FORM_DELAY_MS);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
