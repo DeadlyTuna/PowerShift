@@ -15,15 +15,12 @@ Open http://localhost:3000. For a production check, run `npm run build`, then `n
 
 | What | Where | Without it |
 |---|---|---|
-| Sign-ups | `KIT_FORM_ID` and `KIT_FIELDS` in `src/lib/content.ts`. In Kit, add custom fields "Phone Number" and "Current Job Designation". | Phone and designation answers are dropped by Kit. |
-| Analytics | `NEXT_PUBLIC_CLARITY_ID` environment variable, from clarity.microsoft.com | No heatmaps or visit recordings. |
-| Admin lock screen | `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` environment variables. Open `/admin`, or the lock button on `/register`. | `/admin` says sign-in isn't set up. |
-| Analytics on `/admin` | `CLARITY_API_TOKEN` environment variable (Clarity > Settings > Data Export) | `/admin` shows only the links to Clarity, Kit and Meta. |
+| Sign-up page | `reserveHref` in `src/lib/content.ts` (the Google Form link) | Already set. |
 | Meta Pixel | `NEXT_PUBLIC_META_PIXEL_ID` environment variable | No visits or Reserve clicks are reported to Meta. |
 | Site address | `NEXT_PUBLIC_SITE_URL` environment variable | Link previews on WhatsApp and elsewhere point at localhost and show no image. |
 | Date and time | `MASTERCLASS_STARTS_AT` in `src/lib/content.ts`, for example `"2026-12-05T19:00:00+05:30"` | The page shows the coming Sunday at 10:30 am IST, and the desktop pill counts down to it. |
 
-The site has no database. Every Reserve button opens the registration page at `/register`, which sends the answers to Kit.
+The site has no database. Google Forms collects and stores the sign-ups.
 
 ## Changing things
 

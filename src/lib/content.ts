@@ -16,65 +16,11 @@ export const brand = {
  */
 export const MASTERCLASS_STARTS_AT: string | null = null;
 
-/** Every Reserve button opens the registration page. */
-export const reserveHref = "/register";
-
-/** The Kit form that registrations are sent to. */
-export const KIT_FORM_ID = "10287572";
-
 /**
- * Keys of the Kit custom fields for the answers beyond name and email. In Kit, create custom fields
- * named "Phone Number", "Current Job Designation", "Goals", "Challenges" and "Readiness": Kit turns
- * those names into these keys. Answers for a field Kit doesn't have are dropped.
+ * The sign-up Google Form. Every Reserve button opens it in a new tab, so the page stays open long
+ * enough to send the Meta Pixel click event. Google stores the answers.
  */
-export const KIT_FIELDS = {
-  phone: "phone_number",
-  designation: "current_job_designation",
-  goals: "goals",
-  challenges: "challenges",
-  readiness: "readiness",
-} as const;
-
-/** The registration page, word for word from the Google Form it replaces, plus the three closing questions. */
-export const registerForm = {
-  kicker: "Free live masterclass",
-  title: "From Stuck to Unstoppable",
-  greeting: "Dear Rockstar,",
-  intro: "Please take 2 mins to share some details below to help me serve you better!",
-  signoff: ["Regards,", "Manisha Agrawal", "Leadership Coach", "The Power Shift"],
-  fields: {
-    name: "Name",
-    email: "Email ID",
-    phone: "Phone Number",
-    role: "Current Job Designation",
-    goals: "What are your major goals for the next 6 months?",
-    challenges: "What are the challenges you are facing in achieving your goals?",
-    readiness: "On a scale of 1 to 10, how badly do you want to overcome your challenges?",
-  },
-  readinessLow: "Not yet",
-  readinessHigh: "Absolutely Ready",
-  roles: [
-    "Working Professional with 8+ years of experience",
-    "Working Professional with less than 8 years of experience",
-    "Home Maker",
-  ],
-  otherLabel: "Other:",
-  submit: "Reserve my free seat!",
-  pending: "Reserving your seat…",
-  successTitle: "Your seat is reserved.",
-  successCopy: "Joining instructions will be shared after registration.",
-  back: "Back to the masterclass",
-  errors: {
-    name: "Please enter your name.",
-    email: "Please enter a valid email address.",
-    phone: "Please enter a phone number with at least 10 digits.",
-    role: "Please choose your current job designation.",
-    goals: "Please share your goals for the next 6 months.",
-    challenges: "Please share the challenges you are facing.",
-    readiness: "Please choose a number from 1 to 10.",
-    unavailable: "We couldn't reserve your seat just now. Please check your connection and try again.",
-  },
-} as const;
+export const reserveHref = "https://docs.google.com/forms/d/e/1FAIpQLSdy-fq-E_UGEmIOoTy5_EMc84WHVnWy0xtGHxwK8oMVASlsqQ/viewform";
 
 export const navLinks = [
   { href: "#discover", label: "What you’ll discover" },

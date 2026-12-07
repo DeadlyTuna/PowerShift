@@ -1,4 +1,3 @@
-import { Clarity } from "@/components/analytics/Clarity";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { About } from "@/components/sections/About";
 import { Faq } from "@/components/sections/Faq";
@@ -39,7 +38,6 @@ export default function Home() {
       <FloatingCountdown />
       <StickyReserve />
       <MetaPixel />
-      <Clarity />
     </>
   );
 }

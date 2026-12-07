@@ -11,15 +11,8 @@ export default function PrivacyPage() {
       <LegalTitle eyebrow="Privacy" title="How we use your details" />
       <LegalSection title="Masterclass sign-up">
         <p>
-          When you register, your name, email, phone number and job designation go to Kit, our email service, which stores them. We
-          use them to run the masterclass, send you joining instructions and stay in touch. You can unsubscribe from any email. We
-          don&apos;t sell your details.
-        </p>
-      </LegalSection>
-      <LegalSection title="Site analytics">
-        <p>
-          We use Microsoft Clarity to see how visitors use our home page, such as how far they scroll and what they click, so we can
-          improve it. It sets cookies and records anonymised visits. It doesn&apos;t record what you type into the form.
+          The Reserve buttons take you to a Google Form, and Google handles what you enter under its own privacy policy. We use it to
+          run the masterclass and send you joining instructions. We don&apos;t sell your details.
         </p>
       </LegalSection>
       <LegalSection title="Advertising measurement">

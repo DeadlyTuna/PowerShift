@@ -1,7 +1,6 @@
 import { Plus } from "lucide-react";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Frame, Grid } from "@/components/shared/Frame";
-import { Reveal } from "@/components/shared/Reveal";
 import { Stock } from "@/components/shared/Stock";
 import {
   Accordion,
@@ -37,9 +36,7 @@ export function Faq() {
         <Grid className="gap-y-10">
           <div className="lg:sticky lg:top-24 lg:col-[1/span_4] lg:self-start">
             <Eyebrow>{faq.eyebrow}</Eyebrow>
-            <Reveal as="h2" y={18} duration={800} className="t-h2 mt-4">
-              {faq.title}
-            </Reveal>
+            <h2 className="t-h2 mt-4">{faq.title}</h2>
             <p className="t-body mt-6 text-fg-soft">{faq.lead}</p>
           </div>
 
@@ -48,11 +45,10 @@ export function Faq() {
             defaultValue={OPEN_BY_DEFAULT}
             className={`${ROOT} lg:col-[6/span_7]`}
           >
-            {ORDER.map((index, position) => {
+            {ORDER.map((index) => {
               const item = faq.items[index];
               return (
-                <Reveal key={index} y={16} duration={600} delay={Math.min(position, 5) * 70}>
-                <AccordionItem value={String(index)} className="border-b">
+                <AccordionItem key={index} value={String(index)} className="border-b">
                   <AccordionTrigger className={TRIGGER}>
                     {item.question}
                     <Plus
@@ -65,7 +61,6 @@ export function Faq() {
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>
-                </Reveal>
               );
             })}
           </Accordion>

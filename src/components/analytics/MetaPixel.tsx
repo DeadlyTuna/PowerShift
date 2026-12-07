@@ -46,18 +46,22 @@ function loadPixel(id: string) {
   fbq("init", id);
 }
 
-/**
- * Reports a page view, and on the registration page also InitiateCheckout. A finished registration is
- * reported by the form as Lead. Does nothing until NEXT_PUBLIC_META_PIXEL_ID is set.
- */
-export function MetaPixel({ checkout = false }: { checkout?: boolean }) {
+/** Reports a landing page view. Does nothing until NEXT_PUBLIC_META_PIXEL_ID is set. */
+export function MetaPixel() {
   useEffect(() => {
     if (!PIXEL_ID) return;
     loadPixel(PIXEL_ID);
     window.fbq?.("track", "PageView");
-    // Counted when the registration page opens, not on the button click: the click leaves the page at once.
-    if (checkout) window.fbq?.("track", "InitiateCheckout");
-  }, [checkout]);
+
+    // Sign-up happens on Google Forms, so the click through is what we can report.
+    const onClick = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("a[data-reserve]")) {
+        window.fbq?.("track", "InitiateCheckout");
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return null;
 }
