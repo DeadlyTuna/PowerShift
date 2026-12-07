@@ -1,6 +1,6 @@
-import { Lock } from "lucide-react";
 import Link from "next/link";
 
+import { AdminLock } from "@/components/shared/AdminLock";
 import { Brand } from "@/components/shared/Brand";
 import { Frame } from "@/components/shared/Frame";
 import { Stock } from "@/components/shared/Stock";
@@ -13,16 +13,16 @@ export function Footer() {
       <Frame className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
         <Brand variant="footer" />
         <div className="flex flex-col gap-2 lg:items-end">
-          <p className="t-note lg:text-right">{brand.footerLine}</p>
+          <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+            <p className="t-note lg:text-right">{brand.footerLine}</p>
+            <AdminLock />
+          </div>
           <nav aria-label="Legal" className="t-note flex gap-4">
             {legalLinks.map((link) => (
               <Link key={link.href} href={link.href} prefetch={false} className="underline-offset-4 hover:underline">
                 {link.label}
               </Link>
             ))}
-            <Link href="/admin" prefetch={false} aria-label="Admin" title="Admin" className="inline-flex items-center opacity-60 hover:opacity-100">
-              <Lock aria-hidden="true" className="size-3.5" />
-            </Link>
           </nav>
         </div>
       </Frame>
