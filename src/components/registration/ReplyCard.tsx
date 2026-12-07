@@ -26,7 +26,7 @@ export function ReplyCard() {
         <h3 className={`${CARD_TITLE} mt-3`}>{card.title}</h3>
         <p className="t-body mt-4 text-fg-soft">{card.copy}</p>
         <Button asChild variant="reserve" size="lg" className="mt-6 w-full justify-between text-left whitespace-normal">
-          <a href={reserveHref} target="_blank" rel="noopener" data-reserve="">
+          <a href={reserveHref} data-reserve="">
             <span>{card.cta}</span>
             <Arrow />
           </a>

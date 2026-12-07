@@ -33,7 +33,7 @@ export function ReserveLink({
         className,
       )}
     >
-      <a href={reserveHref} target="_blank" rel="noopener" data-reserve="" data-inline-cta={inline ? "" : undefined}>
+      <a href={reserveHref} data-reserve="" data-inline-cta={inline ? "" : undefined}>
         <span>{label}</span>
         <Arrow />
       </a>

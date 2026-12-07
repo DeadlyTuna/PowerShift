@@ -14,7 +14,7 @@ export default function TermsPage() {
         agree to them.
       </p>
       <LegalSection title="The masterclass">
-        <p>Seats are reserved through a Google Form, where Google&apos;s own terms also apply.</p>
+        <p>Seats are reserved through the registration form on our home page.</p>
         <p>Coaching content is educational. It is not medical, psychological, legal or financial advice.</p>
       </LegalSection>
       <LegalSection title="Changes and contact">
